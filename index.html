@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive tool to visualize the solutions of differential equations with real-time parameter adjustments.">
+    <title>Differential Equation Visualizer</title>
+    <link href="styles.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@10.6.4/lib/browser/math.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.20.0.min.js"></script>
+    <script src="examples.js" type="module" defer></script>
+    <script src="solver.js" type="module" defer></script>
+    <script src="visualizer.js" type="module" defer></script>
+    <script src="main.js" type="module" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Differential Equation Visualizer</h1>
+        <p>An interactive tool to explore solutions of differential equations.</p>
+    </header>
+    <main>
+        <section id="visualization-container">
+            <canvas id="visualization-canvas" width="800" height="600" aria-label="Visualization canvas for differential equations"></canvas>
+            <div id="3d-plot-container" style="display: none;"></div><!-- 3D Plot container for Plotly.js -->
+        </section>
+        <section id="control-panel">
+            <h2>Controls</h2>
+            <form id="controls-form">
+                <label for="equation-input">Equation:</label>
+                <input type="text" id="equation-input" name="equation-input" placeholder="Enter differential equation (e.g., dy/dx = x + y)">
+
+                <label for="initial-conditions">Initial Conditions:</label>
+                <input type="text" id="initial-conditions" name="initial-conditions" placeholder="Enter initial conditions (e.g., x=0, y=1)">
+
+                <label for="parameter-sliders">Parameters:</label>
+                <div id="parameter-sliders">
+                    <!-- Sliders will be dynamically generated -->
+                </div>
+
+                <label for="predefined-examples">Load Predefined Examples:</label>
+                <select id="predefined-examples" name="predefined-examples">
+                    <!-- Options will be dynamically populated -->
+                </select>
+
+                <div class="toggle-group">
+                    <label>Visualization Mode:</label>
+                    <input type="radio" id="phase-portrait" name="visual-mode" value="phase-portrait" checked>
+                    <label for="phase-portrait">Phase Portrait</label>
+
+                    <input type="radio" id="time-series" name="visual-mode" value="time-series">
+                    <label for="time-series">Time Series</label>
+
+                    <input type="radio" id="3d-plot" name="visual-mode" value="3d-plot">
+                    <label for="3d-plot">3D Plot</label>
+                </div>
+
+                <button type="button" id="export-json">Export as JSON</button>
+                <button type="button" id="export-image">Export as Image</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Differential Equation Visualizer. All rights reserved.</p>
+    </footer>
+</body>
+</html>
